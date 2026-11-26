@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { BookSpread } from "./components/book/BookSpread";
 import { OverviewChapter } from "./components/chapters/OverviewChapter";
+import { ProjectModal } from "./components/chapters/ProjectModal";
+import { ProjectsChapter } from "./components/chapters/ProjectsChapter";
 import { ToolsChapter } from "./components/chapters/ToolsChapter";
-import { CHAPTERS, type ChapterId } from "./data";
+import { CHAPTERS, PROJECTS, type ChapterId, type ProjectItem } from "./data";
 import { useChapterNavigation } from "./hooks/useChapterNavigation";
 
 type ChapterSlotProps = {
@@ -45,6 +48,7 @@ function ChapterSlot({ chapterId, onGoToChapter }: ChapterSlotProps) {
 }
 
 export function App() {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const {
     activeChapter,
     chapterIndex,
@@ -54,30 +58,59 @@ export function App() {
     goToChapter,
     goPrev,
     goNext,
-  } = useChapterNavigation({ isModalOpen: false });
+  } = useChapterNavigation({ isModalOpen: selectedProject !== null });
+
+  const handleInspectFeaturedProject = (slug: string) => {
+    const project = PROJECTS.find((item) => item.slug === slug);
+    goToChapter("projects");
+    if (project) {
+      setSelectedProject(project);
+    }
+  };
+
+  const handleStepProject = (step: 1 | -1) => {
+    setSelectedProject((current) => {
+      if (!current) {
+        return current;
+      }
+      const index = PROJECTS.findIndex((project) => project.slug === current.slug);
+      const nextIndex = (index + step + PROJECTS.length) % PROJECTS.length;
+      return PROJECTS[nextIndex];
+    });
+  };
 
   return (
-    <BookSpread
-      activeChapter={activeChapter}
-      chapterIndex={chapterIndex}
-      direction={direction}
-      canGoPrev={canGoPrev}
-      canGoNext={canGoNext}
-      onSelectChapter={goToChapter}
-      onPrev={goPrev}
-      onNext={goNext}
-    >
-      {activeChapter === "overview" ? (
-        <OverviewChapter
-          onNavigateChapter={goToChapter}
-          onInspectFeaturedProject={() => goToChapter("projects")}
-        />
-      ) : activeChapter === "tools" ? (
-        <ToolsChapter onNavigateChapter={goToChapter} />
-      ) : (
-        <ChapterSlot chapterId={activeChapter} onGoToChapter={goToChapter} />
-      )}
-    </BookSpread>
+    <>
+      <BookSpread
+        activeChapter={activeChapter}
+        chapterIndex={chapterIndex}
+        direction={direction}
+        canGoPrev={canGoPrev}
+        canGoNext={canGoNext}
+        onSelectChapter={goToChapter}
+        onPrev={goPrev}
+        onNext={goNext}
+      >
+        {activeChapter === "overview" ? (
+          <OverviewChapter
+            onNavigateChapter={goToChapter}
+            onInspectFeaturedProject={handleInspectFeaturedProject}
+          />
+        ) : activeChapter === "projects" ? (
+          <ProjectsChapter onSelectProject={setSelectedProject} />
+        ) : activeChapter === "tools" ? (
+          <ToolsChapter onNavigateChapter={goToChapter} />
+        ) : (
+          <ChapterSlot chapterId={activeChapter} onGoToChapter={goToChapter} />
+        )}
+      </BookSpread>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onStepProject={handleStepProject}
+      />
+    </>
   );
 }
 
