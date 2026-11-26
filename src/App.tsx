@@ -1,4 +1,6 @@
 import { BookSpread } from "./components/book/BookSpread";
+import { OverviewChapter } from "./components/chapters/OverviewChapter";
+import { ToolsChapter } from "./components/chapters/ToolsChapter";
 import { CHAPTERS, type ChapterId } from "./data";
 import { useChapterNavigation } from "./hooks/useChapterNavigation";
 
@@ -15,7 +17,7 @@ function ChapterSlot({ chapterId, onGoToChapter }: ChapterSlotProps) {
   return (
     <section
       aria-label={`${current.title} chapter content`}
-      className="bg-[#FFFFFF] border-[1.5px] border-[#141417] rounded-[2px] p-5 flex flex-col gap-4"
+      className="flex flex-col gap-4 rounded-[2px] border-[1.5px] border-[#141417] bg-[#FFFFFF] p-5"
     >
       <div className="flex items-center justify-between border-b border-[#141417] pb-2.5 font-mono-meta text-xs text-[#4A4A52]">
         <span>{current.code}</span>
@@ -31,7 +33,7 @@ function ChapterSlot({ chapterId, onGoToChapter }: ChapterSlotProps) {
         <button
           type="button"
           onClick={() => onGoToChapter(next.id)}
-          className="min-h-[44px] px-4 py-2 border border-[#141417] rounded-[2px] bg-[#141417] text-[#FFFFFF] text-xs font-semibold hover:bg-[#BE123C] hover:border-[#BE123C] transition-colors"
+          className="min-h-[44px] rounded-[2px] border border-[#141417] bg-[#141417] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#BE123C] hover:bg-[#BE123C]"
         >
           {index < CHAPTERS.length - 1
             ? `Open ${next.code}: ${next.title}`
@@ -65,7 +67,16 @@ export function App() {
       onPrev={goPrev}
       onNext={goNext}
     >
-      <ChapterSlot chapterId={activeChapter} onGoToChapter={goToChapter} />
+      {activeChapter === "overview" ? (
+        <OverviewChapter
+          onNavigateChapter={goToChapter}
+          onInspectFeaturedProject={() => goToChapter("projects")}
+        />
+      ) : activeChapter === "tools" ? (
+        <ToolsChapter onNavigateChapter={goToChapter} />
+      ) : (
+        <ChapterSlot chapterId={activeChapter} onGoToChapter={goToChapter} />
+      )}
     </BookSpread>
   );
 }
