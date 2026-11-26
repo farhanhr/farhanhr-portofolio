@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CHAPTERS, type ChapterId } from "../../data";
+import { useActionVfx } from "../../hooks/useActionVfx";
 import type { TurnDirection } from "../../hooks/useChapterNavigation";
 import { cn } from "../../lib/cn";
+import { ActionVfxOverlay } from "../manga/ActionVfxOverlay";
 
 export type RightSheetProps = {
   activeChapter: ChapterId;
@@ -47,13 +49,20 @@ export function RightSheet({
   const prevChapter = canGoPrev ? CHAPTERS[chapterIndex - 1] : null;
   const nextChapter = canGoNext ? CHAPTERS[chapterIndex + 1] : null;
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const prevChapterRef = useRef<ChapterId>(activeChapter);
+  const { triggerVfx } = useActionVfx();
 
   useEffect(() => {
+    if (prevChapterRef.current !== activeChapter) {
+      prevChapterRef.current = activeChapter;
+      triggerVfx("page-turn");
+    }
+
     const activeEl = document.activeElement;
     if (activeEl instanceof HTMLButtonElement && activeEl.disabled) {
       headingRef.current?.focus({ preventScroll: true });
     }
-  }, [activeChapter]);
+  }, [activeChapter, triggerVfx]);
 
   return (
     <main
@@ -62,6 +71,7 @@ export function RightSheet({
       aria-labelledby="active-chapter-heading"
       className="relative flex flex-col min-w-0 bg-[#FAF9F6] p-4 sm:p-5 lg:p-6 focus:outline-none"
     >
+      <ActionVfxOverlay />
       {/* Paper crease depth next to center binding on desktop */}
       <div
         aria-hidden="true"
