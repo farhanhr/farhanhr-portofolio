@@ -166,6 +166,11 @@ export function ProjectsChapter({
 
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex items-end justify-between gap-2">
+        <h2 className="font-display text-base font-bold text-[#111113]">Selected works</h2>
+        <span className="font-jp-marker text-[11px] font-medium text-[#4A4A52]">制作実績</span>
+      </div>
+
       <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#141417] pb-2.5">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by category">
           {FILTERS.map((option) => {

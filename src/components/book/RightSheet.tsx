@@ -69,7 +69,7 @@ export function RightSheet({
       id="chapter-panel"
       tabIndex={-1}
       aria-labelledby="active-chapter-heading"
-      className="relative flex flex-col min-w-0 bg-[#FAF9F6] p-4 sm:p-5 lg:p-6 focus:outline-none"
+      className="relative flex flex-col min-w-0 bg-[#FAF9F6] p-4 sm:p-5 lg:p-6"
     >
       <ActionVfxOverlay />
       {/* Paper crease depth next to center binding on desktop */}
@@ -99,7 +99,7 @@ export function RightSheet({
             ref={headingRef}
             id="active-chapter-heading"
             tabIndex={-1}
-            className="mt-1.5 font-display text-2xl sm:text-[28px] font-bold leading-tight text-[#111113] focus:outline-none"
+            className="mt-1.5 font-display text-2xl sm:text-[28px] font-bold leading-tight text-[#111113]"
           >
             {currentChapter.title}
           </h1>

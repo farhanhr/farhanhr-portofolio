@@ -64,7 +64,7 @@ export function ProjectModal({ project, onClose, onStepProject }: ProjectModalPr
               }}
             >
               <motion.div
-                className="fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-4xl overflow-y-auto rounded-[2px] border-2 border-[#141417] bg-[#FAF9F6] text-[#111113] shadow-[0_24px_64px_rgba(0,0,0,0.45)] focus:outline-none"
+                className="fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100vw-1.5rem)] max-w-4xl overflow-y-auto rounded-[2px] border-2 border-[#141417] bg-[#FAF9F6] text-[#111113] shadow-[0_24px_64px_rgba(0,0,0,0.45)]"
                 style={{ x: "-50%", y: "-50%" }}
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
