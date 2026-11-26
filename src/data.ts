@@ -1,5 +1,3 @@
-import { resolvePublicAsset } from "./lib/asset";
-
 export type ChapterId = "overview" | "projects" | "tools" | "contact";
 
 export type ChapterMeta = {
@@ -300,37 +298,3 @@ export const TOOLS: readonly ToolItem[] = [
   { id: 17, name: "Git", iconKey: "git", hoverColor: "#D9381E", group: "frontend-workflow" },
   { id: 18, name: "GitHub", iconKey: "github", hoverColor: "#181717", group: "frontend-workflow" },
 ] as const;
-
-// Legacy compatibility exports retained until unused legacy components are removed.
-const LegacyImages = {
-  HeroImage: resolvePublicAsset(PROFILE.portrait),
-};
-
-export default LegacyImages;
-
-export const listTools = [
-  { id: 1, image: resolvePublicAsset("assets/tools/python.png"), name: "Python" },
-  { id: 2, image: resolvePublicAsset("assets/tools/database.png"), name: "SQL" },
-  { id: 3, image: resolvePublicAsset("assets/tools/excel.png"), name: "Excel" },
-  { id: 4, image: resolvePublicAsset("assets/tools/power_bi.png"), name: "Power BI" },
-  { id: 5, image: resolvePublicAsset("assets/tools/js.png"), name: "Javascript" },
-  { id: 6, image: resolvePublicAsset("assets/tools/typescript.png"), name: "TypeScript" },
-  { id: 7, image: resolvePublicAsset("assets/tools/go.png"), name: "Go" },
-  { id: 8, image: resolvePublicAsset("assets/tools/nodejs.png"), name: "Node JS" },
-  { id: 9, image: resolvePublicAsset("assets/tools/git.png"), name: "Git" },
-  { id: 10, image: resolvePublicAsset("assets/tools/github.png"), name: "Github" },
-  { id: 11, image: resolvePublicAsset("assets/tools/reactjs.png"), name: "ReactJS" },
-  { id: 12, image: resolvePublicAsset("assets/tools/tailwind.png"), name: "TailwindJS" },
-  { id: 13, image: resolvePublicAsset("assets/tools/php.png"), name: "PHP" },
-  { id: 14, image: resolvePublicAsset("assets/tools/laravel.png"), name: "Laravel" },
-];
-
-export const listProjects = PROJECTS.map((project) => ({
-  id: project.id,
-  image: resolvePublicAsset(project.image),
-  name: project.title,
-  description: project.description,
-  tools: project.tools,
-  webLink: project.webLink ?? "",
-  codeLink: project.codeLink ?? "",
-}));
