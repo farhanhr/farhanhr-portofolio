@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.vitest/
 *.local
 
 # Editor directories and files
@@ -22,3 +23,47 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agentic AI developing (local-only; never publish to GitHub)
+.agents/
+.agent/
+_agents/
+_agent/
+.claude/
+.claude-plugin/
+.codex/
+.cursor/
+.gemini/
+.opencode/
+.cline/
+.hermes/
+.pi/
+.qoder/
+.mcp.json
+.antislop*
+antislop.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+QWEN.md
+HANDOFF.md
+agent-state.md
+DESIGN.md
+docs/
+*.local.md
+
+# Environment variables & local credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*credentials*.json
+*service-account*.json
+secrets/

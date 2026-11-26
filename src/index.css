@@ -1,11 +1,132 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+:root {
+  --paper-bg: #FAF9F6;
+  --panel-bg: #FFFFFF;
+  --desk-bg: #1B1B1E;
+  --ink-primary: #111113;
+  --ink-muted: #4A4A52;
+  --ink-inverse-bg: #141417;
+  --ink-inverse-text: #FFFFFF;
+  --ink-inverse-muted: #D4D4D8;
+  --accent-crimson: #BE123C;
+  --stroke-hairline: 1px;
+  --stroke-panel: 1.5px;
+  --stroke-focus: 2px;
+  --gutter-row: 12px;
+  --gutter-split: 10px;
+}
+
 @layer base {
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        scroll-behavior: smooth;
-        font-family: "Poppins", sans-serif;
-    }
+  html {
+    background-color: var(--desk-bg);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--desk-bg);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"],
+  input[type="color"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-crimson);
+    outline-offset: 2px;
+  }
+
+  [data-surface="ink"] :focus-visible,
+  [data-surface="crimson"] :focus-visible,
+  [data-surface="desk"] :focus-visible {
+    outline-color: var(--ink-inverse-text);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+}
+
+.font-jp-marker {
+  font-family: var(--font-jp);
+}
+
+/* Subtle manga paper spine crease gradient on desktop book spread */
+.spine-fold-left {
+  background: linear-gradient(to left, rgba(20, 20, 23, 0.08), transparent);
+}
+
+.spine-fold-right {
+  background: linear-gradient(to right, rgba(20, 20, 23, 0.08), transparent);
+}
+
+/* Faint corner tone pattern strictly outside readable copy blocks */
+.manga-corner-tone {
+  background-image: radial-gradient(rgba(20, 20, 23, 0.045) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
