@@ -1,10 +1,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { CHAPTERS, type ChapterId } from "../../data";
 import { useActionVfx } from "../../hooks/useActionVfx";
 import type { TurnDirection } from "../../hooks/useChapterNavigation";
-import { cn } from "../../lib/cn";
 import { ActionVfxOverlay } from "../manga/ActionVfxOverlay";
+import { SakugaButton } from "../manga/SakugaButton";
 
 export type RightSheetProps = {
   activeChapter: ChapterId;
@@ -17,22 +17,29 @@ export type RightSheetProps = {
   children: ReactNode;
 };
 
-const pageTurnVariants = {
+const pageTurnVariants: Variants = {
   enter: (direction: TurnDirection) => ({
-    opacity: 0,
-    rotateY: direction > 0 ? -7 : 5,
-    x: direction > 0 ? 12 : -10,
+    opacity: 0.35,
+    rotateY: direction > 0 ? 24 : -24,
+    zIndex: 1,
   }),
   center: {
     opacity: 1,
     rotateY: 0,
-    x: 0,
+    zIndex: 1,
   },
   exit: (direction: TurnDirection) => ({
     opacity: 0,
-    rotateY: direction > 0 ? 6 : -6,
-    x: direction > 0 ? -8 : 8,
+    rotateY: direction > 0 ? -72 : 48,
+    zIndex: 2,
+    pointerEvents: "none",
   }),
+};
+
+const foldShadowVariants: Variants = {
+  enter: { opacity: 0.85 },
+  center: { opacity: 0 },
+  exit: { opacity: 1 },
 };
 
 export function RightSheet({
@@ -73,23 +80,23 @@ export function RightSheet({
       id="chapter-panel"
       tabIndex={-1}
       aria-labelledby="active-chapter-heading"
-      className="relative flex flex-col min-w-0 lg:h-full lg:min-h-0 lg:overflow-hidden bg-[#FAF9F6] p-4 sm:p-5 lg:p-6"
+      className="relative flex min-w-0 flex-col bg-[#FAF9F6] p-4 sm:p-5 lg:h-full lg:min-h-0 lg:overflow-hidden lg:p-6"
     >
       <ActionVfxOverlay />
       {/* Paper crease depth next to center binding on desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[18px] spine-fold-right"
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[18px] spine-fold-right lg:block"
       />
 
       <div aria-live="polite" className="sr-only">
         {`Chapter ${currentChapter.number}: ${currentChapter.title}`}
       </div>
 
-      <header className="relative z-10 border-b-[1.5px] border-[#141417] pb-3.5 mb-4 flex flex-wrap items-end justify-between gap-3">
+      <header className="relative z-10 mb-4 flex flex-wrap items-end justify-between gap-3 border-b-[1.5px] border-[#141417] pb-3.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2 font-mono-meta text-[11px] font-semibold text-[#4A4A52]">
-            <span className="px-1.5 py-0.5 bg-[#141417] text-[#FFFFFF] rounded-[2px]">
+            <span className="rounded-[2px] bg-[#141417] px-1.5 py-0.5 text-[#FFFFFF]">
               {currentChapter.code}
             </span>
             <span className="font-jp-marker text-[#BE123C]">{currentChapter.jpLabel}</span>
@@ -103,105 +110,107 @@ export function RightSheet({
             ref={headingRef}
             id="active-chapter-heading"
             tabIndex={-1}
-            className="mt-1.5 font-display text-2xl sm:text-[28px] font-bold leading-tight text-[#111113]"
+            className="mt-1.5 font-display text-2xl font-bold leading-tight text-[#111113] sm:text-[28px]"
           >
             {currentChapter.title}
           </h1>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
+        <div className="flex shrink-0 items-center gap-2">
+          <SakugaButton
+            variant="secondary"
             onClick={onPrev}
             disabled={!canGoPrev}
             aria-label={
               prevChapter ? `Previous chapter: ${prevChapter.title}` : "Previous chapter unavailable"
             }
-            className={cn(
-              "min-h-[44px] min-w-[44px] px-3 border border-[#141417] rounded-[2px] inline-flex items-center gap-1.5 font-mono-meta text-xs font-semibold transition-colors",
-              canGoPrev
-                ? "bg-[#FFFFFF] text-[#111113] hover:bg-[#141417] hover:text-[#FFFFFF]"
-                : "bg-[#FAF9F6] text-[#4A4A52] opacity-45",
-            )}
+            className="px-3"
           >
             <i className="ri-arrow-left-s-line text-base" aria-hidden="true" />
             <span>Prev</span>
-          </button>
+          </SakugaButton>
 
-          <button
-            type="button"
+          <SakugaButton
+            variant="primary"
             onClick={onNext}
             disabled={!canGoNext}
-            aria-label={
-              nextChapter ? `Next chapter: ${nextChapter.title}` : "Next chapter unavailable"
-            }
-            className={cn(
-              "min-h-[44px] min-w-[44px] px-3 border border-[#141417] rounded-[2px] inline-flex items-center gap-1.5 font-mono-meta text-xs font-semibold transition-colors",
-              canGoNext
-                ? "bg-[#FFFFFF] text-[#111113] hover:bg-[#BE123C] hover:border-[#BE123C] hover:text-[#FFFFFF]"
-                : "bg-[#FAF9F6] text-[#4A4A52] opacity-45",
-            )}
+            aria-label={nextChapter ? `Next chapter: ${nextChapter.title}` : "Next chapter unavailable"}
+            className="px-3"
           >
             <span>Next</span>
             <i className="ri-arrow-right-s-line text-base" aria-hidden="true" />
-          </button>
+          </SakugaButton>
         </div>
       </header>
 
       <div
-        ref={scrollContainerRef}
-        data-testid="right-sheet-scroll"
-        className="relative z-10 flex-1 min-h-0 overflow-x-clip lg:overflow-y-auto lg:pr-1"
+        data-testid="page-turn-stage"
+        className="page-turn-stage relative z-10 min-h-0 flex-1"
+        style={{ perspective: "1800px" }}
       >
-        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-          <motion.div
-            key={activeChapter}
-            custom={direction}
-            variants={pageTurnVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformOrigin: "left center", transformPerspective: 1600 }}
-            className="w-full"
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
+        <div
+          ref={scrollContainerRef}
+          data-testid="right-sheet-scroll"
+          className="relative h-full overflow-x-clip lg:overflow-y-auto lg:pr-1"
+        >
+          <AnimatePresence mode="popLayout" initial={false} custom={direction}>
+            <motion.div
+              key={activeChapter}
+              data-testid="page-turn-leaf"
+              data-chapter={activeChapter}
+              custom={direction}
+              variants={pageTurnVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                transformOrigin: "left center",
+                transformPerspective: 1800,
+                transformStyle: "preserve-3d",
+                backfaceVisibility: "hidden",
+              }}
+              className="page-turn-leaf relative w-full"
+            >
+              <motion.div
+                aria-hidden="true"
+                data-testid="page-turn-fold"
+                variants={foldShadowVariants}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute inset-y-0 left-0 z-20 w-24"
+                style={{
+                  background: "linear-gradient(to right, rgba(20,20,23,0.22), transparent)",
+                }}
+              />
+
+              {children}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
 
-      <footer className="relative z-10 mt-5 pt-3 border-t border-[#141417] flex items-center justify-between gap-2 lg:hidden">
-        <button
-          type="button"
+      <footer className="relative z-10 mt-5 flex items-center justify-between gap-2 border-t border-[#141417] pt-3 lg:hidden">
+        <SakugaButton
+          variant="secondary"
           onClick={onPrev}
           disabled={!canGoPrev}
           aria-label={prevChapter ? `Return to ${prevChapter.title}` : "At first chapter"}
-          className={cn(
-            "min-h-[44px] px-3 border border-[#141417] rounded-[2px] inline-flex items-center gap-1.5 font-mono-meta text-xs font-semibold transition-colors",
-            canGoPrev
-              ? "bg-[#FFFFFF] text-[#111113] active:bg-[#141417] active:text-[#FFFFFF]"
-              : "bg-[#FAF9F6] text-[#4A4A52] opacity-45",
-          )}
+          className="min-w-0 flex-1 justify-start px-3"
         >
           <i className="ri-arrow-left-s-line text-base" aria-hidden="true" />
-          <span>{prevChapter ? prevChapter.title : "Start"}</span>
-        </button>
+          <span className="truncate">{prevChapter ? prevChapter.title : "Start"}</span>
+        </SakugaButton>
 
-        <button
-          type="button"
+        <SakugaButton
+          variant="primary"
           onClick={onNext}
           disabled={!canGoNext}
           aria-label={nextChapter ? `Continue to ${nextChapter.title}` : "At final chapter"}
-          className={cn(
-            "min-h-[44px] px-3 border border-[#141417] rounded-[2px] inline-flex items-center gap-1.5 font-mono-meta text-xs font-semibold transition-colors",
-            canGoNext
-              ? "bg-[#141417] text-[#FFFFFF] active:bg-[#BE123C]"
-              : "bg-[#FAF9F6] text-[#4A4A52] opacity-45",
-          )}
+          className="min-w-0 flex-1 justify-end px-3"
         >
-          <span>{nextChapter ? nextChapter.title : "Colophon"}</span>
+          <span className="truncate">{nextChapter ? nextChapter.title : "Colophon"}</span>
           <i className="ri-arrow-right-s-line text-base" aria-hidden="true" />
-        </button>
+        </SakugaButton>
       </footer>
     </main>
   );

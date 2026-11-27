@@ -5,6 +5,7 @@ import { ActionVfxOverlay } from "../components/manga/ActionVfxOverlay";
 import { DiagonalSplitPanel } from "../components/manga/DiagonalSplitPanel";
 import { MangaPanel } from "../components/manga/MangaPanel";
 import { NarrativeCaption } from "../components/manga/NarrativeCaption";
+import { SakugaButton } from "../components/manga/SakugaButton";
 import { ActionVfxProvider, useActionVfx, type VfxKind } from "../hooks/useActionVfx";
 
 function VfxTriggerHarness({ kind = "ink-slash" }: { kind?: VfxKind }) {
@@ -199,5 +200,99 @@ describe("ActionVfxOverlay and useActionVfx", () => {
       vi.advanceTimersByTime(260);
     });
     expect(screen.queryByTestId("action-vfx-overlay")).not.toBeInTheDocument();
+  });
+});
+
+describe("SakugaButton secondary micro-VFX", () => {
+  function mockMatchMedia(reduced: boolean) {
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: vi.fn().mockImplementation((query: string) => ({
+        matches: reduced && query === "(prefers-reduced-motion: reduce)",
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    });
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    mockMatchMedia(false);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("forwards native button props and bursts three SVG wedges on click", () => {
+    const onClick = vi.fn();
+    render(
+      <SakugaButton variant="primary" className="w-full" aria-label="Next chapter" onClick={onClick}>
+        Next
+      </SakugaButton>,
+    );
+
+    const button = screen.getByRole("button", { name: "Next chapter" });
+    expect(button).toHaveAttribute("type", "button");
+    expect(button).toHaveClass("w-full");
+    expect(button).toHaveClass("bg-[#141417]");
+    expect(button).not.toBeDisabled();
+
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+
+    const wedges = screen.getByTestId("sakuga-wedges");
+    expect(wedges).toHaveAttribute("aria-hidden", "true");
+    expect(wedges).toHaveAttribute("focusable", "false");
+    expect(wedges.querySelectorAll("polygon")).toHaveLength(3);
+
+    act(() => {
+      vi.advanceTimersByTime(220);
+    });
+    expect(screen.queryByTestId("sakuga-wedges")).not.toBeInTheDocument();
+  });
+
+  it("keeps disabled buttons inert", () => {
+    const onClick = vi.fn();
+    render(
+      <SakugaButton disabled onClick={onClick} aria-label="Next chapter">
+        Next
+      </SakugaButton>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Next chapter" }));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("sakuga-wedges")).not.toBeInTheDocument();
+  });
+
+  it("skips squash and wedges under prefers-reduced-motion: reduce", () => {
+    mockMatchMedia(true);
+    const onClick = vi.fn();
+    render(
+      <SakugaButton aria-label="Next chapter" onClick={onClick}>
+        Next
+      </SakugaButton>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Next chapter" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("sakuga-wedges")).not.toBeInTheDocument();
+  });
+
+  it("clears a pending burst timer on unmount", () => {
+    const clearTimeoutSpy = vi.spyOn(window, "clearTimeout");
+    const { unmount } = render(<SakugaButton aria-label="Next chapter">Next</SakugaButton>);
+
+    fireEvent.click(screen.getByRole("button", { name: "Next chapter" }));
+    expect(screen.getByTestId("sakuga-wedges")).toBeInTheDocument();
+
+    unmount();
+    expect(clearTimeoutSpy).toHaveBeenCalled();
   });
 });

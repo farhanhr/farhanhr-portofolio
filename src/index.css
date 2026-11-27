@@ -134,6 +134,57 @@
   .manga-clip-reverse-right {
     clip-path: polygon(45.5% 0, 100% 0, 100% 100%, 57.5% 100%);
   }
+
+  .komawari-cut-right-forward {
+    clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+  }
+
+  .komawari-cut-left-forward {
+    clip-path: polygon(2% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .komawari-cut-right-reverse {
+    clip-path: polygon(0 0, 98% 0, 100% 100%, 0 100%);
+  }
+
+  .komawari-cut-left-reverse {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 2% 100%);
+  }
+}
+
+/* Persona 5 chapter blade: flat spine edge, tapered leading edge */
+.persona-blade {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+}
+
+.page-turn-stage {
+  perspective: 1800px;
+  perspective-origin: left center;
+}
+
+.page-turn-leaf {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@keyframes sakuga-wedge-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--wedge-x, 0px), var(--wedge-y, 0px), 0) scale(1.08);
+  }
+}
+
+.sakuga-wedge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sakuga-wedge-burst 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes manga-vfx-flash {

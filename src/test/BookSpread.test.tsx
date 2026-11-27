@@ -43,8 +43,40 @@ describe("BookSpread shell and chapter navigation", () => {
     const chapterNav = within(aside).getByRole("navigation", { name: "Chapters" });
     const overviewBtn = within(chapterNav).getByRole("button", { name: /overview/i });
     expect(overviewBtn).toHaveAttribute("aria-current", "page");
+    expect(overviewBtn).toHaveAttribute("data-persona-blade", "true");
+    expect(overviewBtn).toHaveAttribute("data-state", "active");
 
     expect(screen.getByRole("heading", { level: 1, name: "Overview" })).toBeInTheDocument();
+  });
+
+  it("mounts the Persona 5 blade index and a spine-hinged 3D page-turn stage", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const aside = screen.getByRole("complementary", {
+      name: /author profile and chapter index/i,
+    });
+    const chapterNav = within(aside).getByRole("navigation", { name: "Chapters" });
+    const blades = within(chapterNav).getAllByRole("button");
+
+    expect(blades).toHaveLength(4);
+    for (const blade of blades) {
+      expect(blade).toHaveAttribute("data-persona-blade", "true");
+    }
+
+    const stage = screen.getByTestId("page-turn-stage");
+    expect(stage).toHaveStyle({ perspective: "1800px" });
+    expect(within(stage).getByTestId("right-sheet-scroll")).toBeInTheDocument();
+
+    const leaf = screen.getByTestId("page-turn-leaf");
+    expect(leaf).toHaveAttribute("data-chapter", "overview");
+    expect(leaf).toHaveStyle({ transformOrigin: "left center" });
+    expect(within(leaf).getByTestId("page-turn-fold")).toHaveAttribute("aria-hidden", "true");
+
+    await user.click(within(chapterNav).getByRole("button", { name: /projects/i }));
+
+    const leaves = screen.getAllByTestId("page-turn-leaf");
+    expect(leaves.some((item) => item.getAttribute("data-chapter") === "projects")).toBe(true);
   });
 
   it("initializes from URL hash and falls back cleanly on invalid hash", () => {
