@@ -12,7 +12,7 @@ export function LeftSheet({ profile, activeChapter, onSelectChapter }: LeftSheet
   return (
     <aside
       aria-label="Author profile and chapter index"
-      className="relative hidden lg:flex lg:flex-col lg:justify-between bg-[#FAF9F6] p-5 xl:p-6 lg:sticky lg:top-5 lg:self-start lg:min-h-[720px]"
+      className="relative hidden lg:flex lg:flex-col lg:justify-between lg:h-full lg:overflow-hidden bg-[#FAF9F6] p-5 xl:p-6"
     >
       {/* Paper crease depth next to center binding */}
       <div
@@ -133,9 +133,6 @@ export function LeftSheet({ profile, activeChapter, onSelectChapter }: LeftSheet
                       <span className="block font-display text-sm font-bold leading-tight text-[#111113]">
                         {chapter.title}
                       </span>
-                      <span className="block text-[11px] leading-snug text-[#4A4A52] truncate">
-                        {chapter.subtitle}
-                      </span>
                     </span>
                   </span>
 
@@ -151,11 +148,6 @@ export function LeftSheet({ profile, activeChapter, onSelectChapter }: LeftSheet
               );
             })}
           </nav>
-
-          <div className="border-t border-[#141417] px-3.5 py-2 bg-[#FAF9F6] flex items-center justify-between font-mono-meta text-[11px] text-[#4A4A52]">
-            <span>Shortcuts: 1-4</span>
-            <span>Turn: Left / Right</span>
-          </div>
         </section>
       </div>
     </aside>

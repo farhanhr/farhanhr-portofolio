@@ -34,7 +34,7 @@ export function MobileBookBar({
               {profile.name}
             </p>
             <p className="font-mono-meta text-[11px] text-[#4A4A52] truncate">
-              AI · Data · ML · SE
+              Data · Analytics · ML
             </p>
           </div>
         </div>

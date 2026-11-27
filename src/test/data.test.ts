@@ -53,6 +53,9 @@ describe("portfolio data integrity", () => {
 
   it("exposes verified profile links without fabricated email or em dashes", () => {
     expect(PROFILE.name).toBe("Farhan Husyen Ramadhan");
+    expect(PROFILE.headline).toMatch(/data/i);
+    expect(PROFILE.headline).not.toMatch(/software engineering/i);
+    expect(PROFILE.bio).not.toMatch(/software engineering|\bgo\b|\breact\b|\btypescript\b/i);
     expect(PROFILE.links.github).toBe("https://github.com/farhanhr");
     expect(PROFILE.links.linkedin).toBe("https://linkedin.com/in/farhanhram");
     expect(PROFILE.links.email).toBeUndefined();

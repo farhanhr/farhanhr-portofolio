@@ -116,10 +116,10 @@ export const CHAPTERS: readonly ChapterMeta[] = [
 export const PROFILE: ProfileInfo = {
   name: "Farhan Husyen Ramadhan",
   shortName: "Farhan HR",
-  headline: "AI · Data · Machine Learning · Software Engineering",
-  bio: "IT practitioner working across machine learning models, data analytics systems, and full-stack software engineering with Python, Go, and TypeScript.",
+  headline: "Data Analytics · Data Science · Machine Learning",
+  bio: "Data practitioner working across predictive modeling, risk and geospatial analytics, and interactive dashboards with Python, SQL, Pandas, XGBoost, and Streamlit.",
   portrait: "assets/foto_profile.webp",
-  locationNote: "Available for AI/ML, Data Analytics, and Software Engineering work",
+  locationNote: "Open to Data Analyst, Data Scientist, and Machine Learning roles",
   links: {
     github: "https://github.com/farhanhr",
     linkedin: "https://linkedin.com/in/farhanhram",

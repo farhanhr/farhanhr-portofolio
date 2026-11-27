@@ -49,6 +49,7 @@ export function RightSheet({
   const prevChapter = canGoPrev ? CHAPTERS[chapterIndex - 1] : null;
   const nextChapter = canGoNext ? CHAPTERS[chapterIndex + 1] : null;
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const prevChapterRef = useRef<ChapterId>(activeChapter);
   const { triggerVfx } = useActionVfx();
 
@@ -56,6 +57,9 @@ export function RightSheet({
     if (prevChapterRef.current !== activeChapter) {
       prevChapterRef.current = activeChapter;
       triggerVfx("page-turn");
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = 0;
+      }
     }
 
     const activeEl = document.activeElement;
@@ -69,7 +73,7 @@ export function RightSheet({
       id="chapter-panel"
       tabIndex={-1}
       aria-labelledby="active-chapter-heading"
-      className="relative flex flex-col min-w-0 bg-[#FAF9F6] p-4 sm:p-5 lg:p-6"
+      className="relative flex flex-col min-w-0 lg:h-full lg:min-h-0 lg:overflow-hidden bg-[#FAF9F6] p-4 sm:p-5 lg:p-6"
     >
       <ActionVfxOverlay />
       {/* Paper crease depth next to center binding on desktop */}
@@ -103,7 +107,6 @@ export function RightSheet({
           >
             {currentChapter.title}
           </h1>
-          <p className="mt-0.5 text-xs sm:text-sm text-[#4A4A52]">{currentChapter.subtitle}</p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -145,7 +148,11 @@ export function RightSheet({
         </div>
       </header>
 
-      <div className="relative z-10 flex-1 overflow-x-clip">
+      <div
+        ref={scrollContainerRef}
+        data-testid="right-sheet-scroll"
+        className="relative z-10 flex-1 min-h-0 overflow-x-clip lg:overflow-y-auto lg:pr-1"
+      >
         <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.div
             key={activeChapter}
