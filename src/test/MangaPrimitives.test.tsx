@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { ActionVfxOverlay } from "../components/manga/ActionVfxOverlay";
 import { DiagonalSplitPanel } from "../components/manga/DiagonalSplitPanel";
+import { MangaBackdropVectors } from "../components/manga/MangaBackdropVectors";
 import { MangaPanel } from "../components/manga/MangaPanel";
 import { NarrativeCaption } from "../components/manga/NarrativeCaption";
 import { SakugaButton } from "../components/manga/SakugaButton";
@@ -108,6 +109,31 @@ describe("DiagonalSplitPanel SVG seams", () => {
     const reverseLines = screen.getByTestId("diagonal-seam-svg").querySelectorAll("line");
     expect(reverseLines[0]).toHaveAttribute("x1", "43.5");
     expect(reverseLines[0]).toHaveAttribute("x2", "55.5");
+  });
+});
+
+describe("MangaBackdropVectors", () => {
+  it("renders decorative right and left vector layers as aria-hidden", () => {
+    const { rerender } = render(<MangaBackdropVectors variant="right" />);
+
+    const right = screen.getByTestId("manga-backdrop-right");
+    expect(right).toHaveAttribute("aria-hidden", "true");
+    expect(right).toHaveClass("pointer-events-none");
+    expect(right.querySelectorAll("svg")).toHaveLength(3);
+
+    rerender(<MangaBackdropVectors variant="left" />);
+
+    const left = screen.getByTestId("manga-backdrop-left");
+    expect(left).toHaveAttribute("aria-hidden", "true");
+    expect(left.querySelectorAll("svg")).toHaveLength(1);
+    expect(screen.queryByTestId("manga-backdrop-right")).not.toBeInTheDocument();
+  });
+
+  it("mounts both decorative layers behind the book spread", () => {
+    render(<App />);
+
+    expect(screen.getByTestId("manga-backdrop-left")).toBeInTheDocument();
+    expect(screen.getByTestId("manga-backdrop-right")).toBeInTheDocument();
   });
 });
 

@@ -4,6 +4,7 @@ import { CHAPTERS, type ChapterId } from "../../data";
 import { useActionVfx } from "../../hooks/useActionVfx";
 import type { TurnDirection } from "../../hooks/useChapterNavigation";
 import { ActionVfxOverlay } from "../manga/ActionVfxOverlay";
+import { MangaBackdropVectors } from "../manga/MangaBackdropVectors";
 import { SakugaButton } from "../manga/SakugaButton";
 
 export type RightSheetProps = {
@@ -83,6 +84,7 @@ export function RightSheet({
       className="relative flex min-w-0 flex-col bg-[#FAF9F6] p-4 sm:p-5 lg:h-full lg:min-h-0 lg:overflow-hidden lg:p-6"
     >
       <ActionVfxOverlay />
+      <MangaBackdropVectors variant="right" />
       {/* Paper crease depth next to center binding on desktop */}
       <div
         aria-hidden="true"

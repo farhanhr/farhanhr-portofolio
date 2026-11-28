@@ -3,6 +3,7 @@ import type { ChapterId, ProfileInfo } from "../../data";
 import { DiagonalSplitPanel } from "../manga/DiagonalSplitPanel";
 import { MangaPanel } from "../manga/MangaPanel";
 import { NarrativeCaption } from "../manga/NarrativeCaption";
+import { SakugaButton } from "../manga/SakugaButton";
 
 export type ContactChapterProps = {
   profile: ProfileInfo;
@@ -44,10 +45,10 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
               EPILOGUE // 終章
             </p>
             <h2 className="max-w-[30ch] font-display text-2xl font-bold leading-tight text-[#111113] sm:text-[28px]">
-              Open to AI/ML, data analytics, and software engineering work.
+              Open to Data Analytics, Data Science, and Machine Learning work.
             </h2>
             <NarrativeCaption variant="dialogue" tag="COLLABORATION">
-              {profile.locationNote}. Reach out on LinkedIn or GitHub with the project or role you
+              {profile.locationNote}. Reach out on LinkedIn or GitHub with the role or dataset you
               have in mind.
             </NarrativeCaption>
           </div>
@@ -62,12 +63,12 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
                 {profile.name}
               </p>
               <p className="mt-1 font-mono-meta text-[10px] font-semibold leading-snug text-[#D4D4D8] md:ml-auto">
-                AI · DATA · MACHINE LEARNING · SOFTWARE ENGINEERING
+                DATA ANALYTICS · DATA SCIENCE · MACHINE LEARNING
               </p>
             </div>
             <p className="max-w-[40ch] text-xs leading-[1.55] text-[#D4D4D8] md:ml-auto">
               The work in this volume covers drought early warning, credit risk, analytics
-              dashboards, mobile assessment, and production APIs.
+              dashboards, and mobile assessment.
             </p>
             <p className="font-jp-marker text-2xl font-medium text-[#FFFFFF]">第04話</p>
           </div>
@@ -134,13 +135,13 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
                 {email}
               </a>
             </div>
-            <button
-              type="button"
+            <SakugaButton
+              variant="secondary"
               onClick={handleCopyEmail}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center border border-[#141417] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#111113] transition-colors hover:bg-[#141417] hover:text-[#FFFFFF]"
+              className="shrink-0"
             >
               {copyState === "copied" ? "Copied" : "Copy email"}
-            </button>
+            </SakugaButton>
           </div>
           <p aria-live="polite" className="mt-2 text-xs leading-[1.5] text-[#4A4A52]">
             {copyState === "copied"
@@ -161,13 +162,13 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
         <p className="font-mono-meta text-[10px] font-semibold text-[#4A4A52]">
           {profile.name} // VOL. 01 COLOPHON
         </p>
-        <button
-          type="button"
+        <SakugaButton
+          variant="primary"
           onClick={() => onNavigateChapter("overview")}
-          className="inline-flex min-h-[44px] items-center justify-center border border-[#141417] bg-[#141417] px-3.5 py-2 font-mono-meta text-[11px] font-semibold text-[#FFFFFF] transition-colors hover:border-[#BE123C] hover:bg-[#BE123C]"
+          className="font-mono-meta text-[11px]"
         >
           Back to Ch. 01: Overview
-        </button>
+        </SakugaButton>
       </div>
     </div>
   );

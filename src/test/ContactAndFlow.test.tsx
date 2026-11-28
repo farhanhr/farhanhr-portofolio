@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { ContactChapter } from "../components/chapters/ContactChapter";
-import { PROFILE, type ProfileInfo } from "../data";
+import { PROFILE, TOOLS, type ProfileInfo } from "../data";
 
 const PROFILE_WITH_EMAIL: ProfileInfo = {
   ...PROFILE,
@@ -21,15 +21,20 @@ afterEach(() => {
 });
 
 describe("ContactChapter verified channels", () => {
-  it("renders LinkedIn and GitHub without a fabricated email or mailto anchor", () => {
+  it("renders data-focused copy and verified channels without a fabricated email", () => {
     render(<ContactChapter profile={PROFILE} onNavigateChapter={vi.fn()} />);
 
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: /Open to AI\/ML, data analytics, and software engineering work/i,
+        name: /Open to Data Analytics, Data Science, and Machine Learning work/i,
       }),
     ).toBeInTheDocument();
+
+    const copy = document.body.textContent ?? "";
+    expect(copy).toMatch(/Data Analytics, Data Science, and Machine Learning/i);
+    expect(copy).not.toMatch(/software engineering/i);
+    expect(copy).not.toMatch(/production APIs/i);
 
     expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
       "href",
@@ -123,12 +128,17 @@ describe("full four-chapter flow", () => {
 
     await user.click(within(chapterNav).getByRole("button", { name: /tools/i }));
     expect(screen.getByRole("heading", { level: 1, name: "Tools" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("region", { name: /AI, ML and Data Science tools/i }),
-    ).toBeInTheDocument();
+    const toolStack = screen.getByRole("region", { name: "Tool stack" });
+    expect(within(toolStack).getAllByTestId(/^tool-icon-/)).toHaveLength(TOOLS.length);
 
     await user.click(within(chapterNav).getByRole("button", { name: /contact/i }));
     expect(screen.getByRole("heading", { level: 1, name: "Contact" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: /Open to Data Analytics, Data Science, and Machine Learning work/i,
+      }),
+    ).toBeInTheDocument();
 
     const chapterContent = screen.getByRole("main");
     expect(within(chapterContent).getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(

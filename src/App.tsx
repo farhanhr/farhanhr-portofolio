@@ -21,14 +21,6 @@ export function App() {
     goNext,
   } = useChapterNavigation({ isModalOpen: selectedProject !== null });
 
-  const handleInspectFeaturedProject = (slug: string) => {
-    const project = PROJECTS.find((item) => item.slug === slug);
-    goToChapter("projects");
-    if (project) {
-      setSelectedProject(project);
-    }
-  };
-
   const handleStepProject = (step: 1 | -1) => {
     setSelectedProject((current) => {
       if (!current) {
@@ -53,14 +45,11 @@ export function App() {
         onNext={goNext}
       >
         {activeChapter === "overview" ? (
-          <OverviewChapter
-            onNavigateChapter={goToChapter}
-            onInspectFeaturedProject={handleInspectFeaturedProject}
-          />
+          <OverviewChapter />
         ) : activeChapter === "projects" ? (
           <ProjectsChapter onSelectProject={setSelectedProject} />
         ) : activeChapter === "tools" ? (
-          <ToolsChapter onNavigateChapter={goToChapter} />
+          <ToolsChapter />
         ) : (
           <ContactChapter profile={PROFILE} onNavigateChapter={goToChapter} />
         )}

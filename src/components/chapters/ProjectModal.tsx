@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { MotionConfig, motion } from "motion/react";
 import type { ProjectItem } from "../../data";
 import { resolvePublicAsset } from "../../lib/asset";
+import { SakugaButton } from "../manga/SakugaButton";
 
 export type ProjectModalProps = {
   project: ProjectItem | null;
@@ -73,7 +74,7 @@ export function ProjectModal({ project, onClose, onStepProject }: ProjectModalPr
                 <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b-[1.5px] border-[#141417] bg-[#FAF9F6] px-4 py-3">
                   <div className="min-w-0">
                     <p className="font-mono-meta text-[10px] font-semibold text-[#BE123C]">
-                      {project.categoryLabel.toUpperCase()} // {project.focusArea.toUpperCase()}
+                      PROJECT PLATE // {project.focusArea.toUpperCase()}
                     </p>
                     <Dialog.Title className="mt-0.5 font-display text-xl font-bold leading-tight text-[#111113] sm:text-2xl">
                       {project.title}
@@ -105,9 +106,6 @@ export function ProjectModal({ project, onClose, onStepProject }: ProjectModalPr
 
                 <div className="flex flex-col gap-4 p-4 sm:p-5">
                   <div className="flex flex-wrap gap-1.5">
-                    <span className="bg-[#141417] px-2 py-1 font-mono-meta text-[10px] font-semibold text-[#FFFFFF]">
-                      {project.categoryLabel}
-                    </span>
                     <span className="border border-[#141417] bg-[#FFFFFF] px-2 py-1 font-mono-meta text-[10px] font-semibold text-[#111113]">
                       {project.focusArea}
                     </span>
@@ -163,22 +161,22 @@ export function ProjectModal({ project, onClose, onStepProject }: ProjectModalPr
 
                   {onStepProject && (
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#141417] pt-3">
-                      <button
-                        type="button"
+                      <SakugaButton
+                        variant="secondary"
                         onClick={() => onStepProject(-1)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-[#141417] bg-[#FFFFFF] px-3 py-2 font-mono-meta text-[11px] font-semibold text-[#111113] transition-colors hover:bg-[#141417] hover:text-[#FFFFFF]"
+                        className="gap-1.5 px-3 font-mono-meta text-[11px]"
                       >
                         <i className="ri-arrow-left-s-line text-base" aria-hidden="true" />
                         <span>Previous Project</span>
-                      </button>
-                      <button
-                        type="button"
+                      </SakugaButton>
+                      <SakugaButton
+                        variant="secondary"
                         onClick={() => onStepProject(1)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 border border-[#141417] bg-[#FFFFFF] px-3 py-2 font-mono-meta text-[11px] font-semibold text-[#111113] transition-colors hover:bg-[#141417] hover:text-[#FFFFFF]"
+                        className="gap-1.5 px-3 font-mono-meta text-[11px]"
                       >
                         <span>Next Project</span>
                         <i className="ri-arrow-right-s-line text-base" aria-hidden="true" />
-                      </button>
+                      </SakugaButton>
                     </div>
                   )}
                 </div>

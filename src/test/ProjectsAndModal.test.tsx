@@ -30,46 +30,44 @@ function ModalHarness({ initialProject = null }: { initialProject?: ProjectItem 
   );
 }
 
-describe("ProjectsChapter filtering and spread pagination", () => {
-  it("renders four projects on the first spread and three on the second", async () => {
-    const user = userEvent.setup();
+describe("ProjectsChapter komawari spread", () => {
+  it("renders all seven project plates at once without filters or pagination", () => {
     render(<ProjectsChapter onSelectProject={vi.fn()} />);
 
-    expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(4);
-    expect(screen.getByText("SPREAD 01 / 02")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(
+      PROJECTS.length,
+    );
 
-    await user.click(screen.getByRole("button", { name: "Next project spread" }));
+    for (const project of PROJECTS) {
+      expect(
+        screen.getByRole("button", { name: `Open project details: ${project.title}` }),
+      ).toBeInTheDocument();
+    }
 
-    expect(screen.getByText("SPREAD 02 / 02")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(3);
-    expect(
-      screen.getByRole("button", { name: /Open project details: Not Medyum Rest API/i }),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/SPREAD/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: /filter projects/i })).not.toBeInTheDocument();
+    expect(screen.queryByText("AI & ML")).not.toBeInTheDocument();
+    expect(screen.queryByText("Engineering")).not.toBeInTheDocument();
+    expect(screen.queryByText(/projects in this view/i)).not.toBeInTheDocument();
+
+    const images = screen.getAllByRole("img");
+    expect(images).toHaveLength(PROJECTS.length);
+    for (const image of images) {
+      expect(image).toHaveAttribute("width");
+      expect(image).toHaveAttribute("height");
+    }
   });
 
-  it("filters by category, resets the spread to page one, and restores all projects", async () => {
+  it("passes the selected project to the parent from a real plate button", async () => {
     const user = userEvent.setup();
-    render(<ProjectsChapter onSelectProject={vi.fn()} />);
+    const onSelectProject = vi.fn();
+    render(<ProjectsChapter onSelectProject={onSelectProject} />);
 
-    await user.click(screen.getByRole("button", { name: "Next project spread" }));
-    expect(screen.getByText("SPREAD 02 / 02")).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Open project details: FixU: Depression Detection App" }),
+    );
 
-    await user.click(screen.getByRole("button", { name: "Data (2)" }));
-
-    expect(screen.getByText("SPREAD 01 / 01")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(2);
-    expect(
-      screen.getByRole("button", { name: /Open project details: Ecommerce Analytics Dashboard/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: /Open project details: Terralitik/i }),
-    ).not.toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "AI & ML (3)" }));
-    expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(3);
-
-    await user.click(screen.getByRole("button", { name: "All (7)" }));
-    expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(4);
+    expect(onSelectProject).toHaveBeenCalledWith(PROJECTS[2]);
   });
 });
 
@@ -85,6 +83,7 @@ describe("ProjectModal accessibility and links", () => {
 
     const dialog = screen.getByRole("dialog", { name: /Terralitik - Java Drought Risk EWS/i });
     expect(within(dialog).getByText(/An early warning system/i)).toBeInTheDocument();
+    expect(within(dialog).queryByText("AI & ML")).not.toBeInTheDocument();
     expect(within(dialog).getByRole("link", { name: "Website" })).toHaveAttribute(
       "href",
       "https://terralitik-ews.streamlit.app/",
@@ -136,7 +135,6 @@ describe("chapter shortcuts while a project is open", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Next project spread" }));
     await user.click(
       screen.getByRole("button", { name: /Open project details: Not Medyum Rest API/i }),
     );

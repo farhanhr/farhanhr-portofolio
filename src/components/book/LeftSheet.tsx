@@ -1,6 +1,7 @@
 import { CHAPTERS, type ChapterId, type ProfileInfo } from "../../data";
 import { resolvePublicAsset } from "../../lib/asset";
 import { cn } from "../../lib/cn";
+import { MangaBackdropVectors } from "../manga/MangaBackdropVectors";
 
 export type LeftSheetProps = {
   profile: ProfileInfo;
@@ -19,6 +20,7 @@ export function LeftSheet({ profile, activeChapter, onSelectChapter }: LeftSheet
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 w-[18px] spine-fold-left"
       />
+      <MangaBackdropVectors variant="left" />
 
       <div className="relative z-10 flex flex-col gap-3">
         {/* Zone 1: Static Profile Panel */}
