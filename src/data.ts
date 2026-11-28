@@ -1,167 +1,316 @@
-import HeroImage from "/assets/foto_profile.webp";
+export type ChapterId = "overview" | "projects" | "tools" | "contact";
 
-const Image = {
-  HeroImage,
+export type ChapterMeta = {
+  id: ChapterId;
+  number: string;
+  code: string;
+  jpLabel: string;
+  title: string;
+  subtitle: string;
 };
 
-export default Image;
+export type ProjectCategory = "ai-ml" | "data" | "engineering";
 
-import ReactJSImage from "/assets/tools/reactjs.png";
-import TailwindImage from "/assets/tools/tailwind.png";
-import JSImage from "/assets/tools/js.png";
-import TSImage from "/assets/tools/typescript.png";
-import GoImage from "/assets/tools/go.png";
-import NodeJSImage from "/assets/tools/nodejs.png";
-import GitImage from "/assets/tools/git.png";
-import GithubImage from "/assets/tools/github.png";
-import PHPImage from "/assets/tools/php.png";
-import LaravelImage from "/assets/tools/laravel.png";
-import PythonImage from "/assets/tools/python.png"
-import SQLImage from "/assets/tools/database.png"
-import ExcelImage from "/assets/tools/excel.png"
-import PowerBIImage from "/assets/tools/power_bi.png"
+export type ProjectItem = {
+  id: number;
+  slug: string;
+  title: string;
+  category: ProjectCategory;
+  categoryLabel: string;
+  summary: string;
+  description: string;
+  focusArea: string;
+  tools: string[];
+  image: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  webLink?: string;
+  codeLink?: string;
+  featured?: boolean;
+};
 
-export const listTools = [
+export type ToolGroupId = "ai-data" | "backend" | "frontend-workflow";
+
+export type ToolIconKey =
+  | "python"
+  | "pandas"
+  | "streamlit"
+  | "xgboost"
+  | "matplotlib"
+  | "sql"
+  | "excel"
+  | "powerbi"
+  | "go"
+  | "typescript"
+  | "javascript"
+  | "nodejs"
+  | "php"
+  | "laravel"
+  | "react"
+  | "tailwindcss"
+  | "git"
+  | "github";
+
+export type ToolItem = {
+  id: number;
+  name: string;
+  iconKey: ToolIconKey;
+  hoverColor: string;
+  invertWellOnHover?: boolean;
+  group: ToolGroupId;
+};
+
+export type ToolGroupMeta = {
+  id: ToolGroupId;
+  label: string;
+  caption: string;
+};
+
+export type ProfileInfo = {
+  name: string;
+  shortName: string;
+  headline: string;
+  bio: string;
+  portrait: string;
+  locationNote: string;
+  links: {
+    github: string;
+    linkedin: string;
+    email?: string;
+  };
+};
+
+export const CHAPTERS: readonly ChapterMeta[] = [
+  {
+    id: "overview",
+    number: "01",
+    code: "CH.01",
+    jpLabel: "第01話",
+    title: "Overview",
+    subtitle: "AI, Data, Machine Learning & Software Engineering",
+  },
+  {
+    id: "projects",
+    number: "02",
+    code: "CH.02",
+    jpLabel: "第02話",
+    title: "Projects",
+    subtitle: "Selected machine learning, analytics, and software systems",
+  },
+  {
+    id: "tools",
+    number: "03",
+    code: "CH.03",
+    jpLabel: "第03話",
+    title: "Tools",
+    subtitle: "Technical stack grouped by domain",
+  },
+  {
+    id: "contact",
+    number: "04",
+    code: "CH.04",
+    jpLabel: "第04話",
+    title: "Contact",
+    subtitle: "Colophon and direct channels",
+  },
+] as const;
+
+export const PROFILE: ProfileInfo = {
+  name: "Farhan Husyen Ramadhan",
+  shortName: "Farhan HR",
+  headline: "Data Analytics · Data Science · Machine Learning",
+  bio: "Data practitioner working across predictive modeling, risk and geospatial analytics, and interactive dashboards with Python, SQL, Pandas, XGBoost, and Streamlit.",
+  portrait: "assets/foto_profile.webp",
+  locationNote: "Open to Data Analyst, Data Scientist, and Machine Learning roles",
+  links: {
+    github: "https://github.com/farhanhr",
+    linkedin: "https://linkedin.com/in/farhanhram",
+  },
+};
+
+export const PROJECTS: readonly ProjectItem[] = [
   {
     id: 1,
-    image: PythonImage,
-    name: "Python",
+    slug: "terralitik-java-drought-ews",
+    title: "Terralitik - Java Drought Risk EWS",
+    category: "ai-ml",
+    categoryLabel: "AI & ML",
+    summary:
+      "Geospatial drought early warning dashboard combining XGBoost forecasting with interactive regional risk maps.",
+    description:
+      "An early warning system that combines geospatial data and interactive visualizations to deliver environmental risk insights across Java through Streamlit dashboards and XGBoost modeling.",
+    focusArea: "Geospatial Drought EWS",
+    tools: ["Python", "Streamlit", "Pandas", "XGBoost"],
+    image: "assets/proyek/terralitik.webp",
+    imageWidth: 1126,
+    imageHeight: 608,
+    webLink: "https://terralitik-ews.streamlit.app/",
+    codeLink: "https://github.com/farhanhr/terralitik",
+    featured: true,
   },
   {
     id: 2,
-    image: SQLImage,
-    name: "SQL",
+    slug: "behavioral-risk-analysis",
+    title: "Behavioral Risk Analysis & Warning System",
+    category: "ai-ml",
+    categoryLabel: "AI & ML",
+    summary:
+      "XGBoost credit default scoring pipeline with batch risk segmentation and collections views in Streamlit.",
+    description:
+      "Developed a behavioral risk warning system using XGBoost to predict credit card default risk from customer financial behavior. Built a Streamlit dashboard for batch risk scoring, portfolio segmentation, and collections insights.",
+    focusArea: "Credit Default Modeling",
+    tools: ["Python", "Streamlit", "Pandas", "Matplotlib", "XGBoost"],
+    image: "assets/proyek/behavioral-risk-analysis.webp",
+    imageWidth: 1849,
+    imageHeight: 943,
+    webLink: "https://behavioral-risk-analysis-4yakxefcjbkgrwyqj2rzlq.streamlit.app/",
+    codeLink: "https://github.com/farhanhr/behavioral-risk-analysis",
+    featured: true,
   },
   {
     id: 3,
-    image: ExcelImage,
-    name: "Excel",
+    slug: "fixu-depression-detection",
+    title: "FixU: Depression Detection App",
+    category: "ai-ml",
+    categoryLabel: "AI & ML",
+    summary:
+      "Android mental-state assessment app applying an artificial neural network model for tailored user feedback.",
+    description:
+      "FixU is a mobile depression detection application that uses an artificial neural network to assess mental state from user inputs, focusing on accessibility and tailored feedback.",
+    focusArea: "Neural Mental-State App",
+    tools: ["Android Studio", "Kotlin", "Firebase"],
+    image: "assets/proyek/fixu.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
+    webLink: "https://github.com/7innovations/fixu-mobile-development/releases/tag/v1.0.1",
+    codeLink: "https://github.com/7innovations/fixu-mobile-development",
   },
   {
     id: 4,
-    image: PowerBIImage,
-    name: "Power BI",
-  },
-  {
-    id: 5,
-    image: JSImage,
-    name: "Javascript",
-  },
-  {
-    id: 6,
-    image: TSImage,
-    name: "TypeScript",
-  },
-  {
-    id: 7,
-    image: GoImage,
-    name: "Go",
-  },
-  {
-    id: 8,
-    image: NodeJSImage,
-    name: "Node JS",
-  },
-  {
-    id: 9,
-    image: GitImage,
-    name: "Git",
-  },
-  {
-    id: 10,
-    image: GithubImage,
-    name: "Github",
-  },
-  {
-    id: 11,
-    image: ReactJSImage,
-    name: "ReactJS",
-  },
-  {
-    id: 12,
-    image: TailwindImage,
-    name: "TailwindJS",
-  },
-  {
-    id: 13,
-    image: PHPImage,
-    name: "PHP",
-  },
-  {
-    id: 14,
-    image: LaravelImage,
-    name: "Laravel",
-  },
-];
-
-import FixUImage from "/assets/proyek/fixu.webp";
-import TBPImage from "/assets/proyek/tbp-center.gif";
-import MedyumImage from "/assets/proyek/not-medyum.webp";
-import EcommerceDashboard from "/assets/proyek/analytics-dashboard.webp"
-import LendingClubAnalyst from "/assets/proyek/lending-club-analysis.webp"
-import BehavioralRiskAnalysis from "/assets/proyek/behavioral-risk-analysis.webp"
-import Terralitik from "/assets/proyek/terralitik.webp"
-
-export const listProjects = [
-  {
-    id: 1,
-    image: Terralitik,
-    name: "Terralitik - Java Drought Risk EWS",
-    description: "An early warning system that leverages geospatial data and visualizations to deliver clear insights. The application focuses on delivering real-time environmental insights through intuitive and interactive dashboards for early warning purposes.",
-    tools: ["Python", "Streamlit", "Pandas", "XGBoost"],
-    webLink: "https://terralitik-ews.streamlit.app/",
-    codeLink: "https://github.com/farhanhr/terralitik"
-  },
-  {
-    id: 2,
-    image: BehavioralRiskAnalysis,
-    name: "Behavioral Risk Analysis & Warning System",
-    description: "Developed a behavioral risk warning system using XGBoost to predict credit card default risk from customer financial behavior. Built a Streamlit dashboard for batch risk scoring, portfolio segmentation, and actionable collections insights.",
-    tools: ["Python", "Streamlit", "Pandas", "Matplotlib", "XGBoost"],
-    webLink: "https://behavioral-risk-analysis-4yakxefcjbkgrwyqj2rzlq.streamlit.app/",
-    codeLink: "https://github.com/farhanhr/behavioral-risk-analysis"
-  },
-  {
-    id: 3,
-    image: EcommerceDashboard,
-    name: "Ecommerce Analytics Dashboard",
-    description: "Interactive E-commerce Analytics Dashboard — a Streamlit-based web app that visualizes sales trends, customer insights, and performance using interactive charts to support data-driven decisions.",
+    slug: "ecommerce-analytics-dashboard",
+    title: "Ecommerce Analytics Dashboard",
+    category: "data",
+    categoryLabel: "Data",
+    summary:
+      "Interactive Streamlit analytics dashboard tracking sales trends, customer segments, and order performance.",
+    description:
+      "Interactive E-commerce Analytics Dashboard built with Streamlit to visualize sales trends, customer insights, and order performance through interactive charts for data-driven reporting.",
+    focusArea: "Sales & Customer Analytics",
     tools: ["Python", "Streamlit", "Pandas", "Matplotlib"],
+    image: "assets/proyek/analytics-dashboard.webp",
+    imageWidth: 1538,
+    imageHeight: 933,
     webLink: "https://e-commerce-dashboard-kstx6nvwsgenzs29m2kkme.streamlit.app/",
   },
   {
-    id: 4,
-    image: LendingClubAnalyst,
-    name: "Lending Club Risk Analyst",
-    description: "Credit risk analysis Lending Club loan data to explore borrower behavior and identify patterns related to loan performance. Applied credit scorecard concepts and machine learning techniques to support data-driven financial risk assessment.",
-    tools: ["Python", "Pandas", "Matplotlib"],
-    codeLink: "https://github.com/farhanhr/lending-club-risk-analyst"
-  },
-  {
     id: 5,
-    image: FixUImage,
-    name: "FixU: Depression Detection App",
-    description: "FixU is an innovative depression detection app that leverages the power of artificial neural network to accurately assess the user's mental state. With a focus on accessibility and personalization, this app provides tailored feedback to support users on their journey toward mental health.",
-    tools: ["Android Studio", "Kotlin", "Firebase"],
-    webLink: "https://github.com/7innovations/fixu-mobile-development/releases/tag/v1.0.1",
-    codeLink: "https://github.com/7innovations/fixu-mobile-development"
+    slug: "lending-club-risk-analyst",
+    title: "Lending Club Risk Analyst",
+    category: "data",
+    categoryLabel: "Data",
+    summary:
+      "Credit scorecard and borrower behavior analysis across Lending Club loan performance records.",
+    description:
+      "Credit risk analysis on Lending Club loan data to explore borrower behavior and identify patterns related to loan performance, applying credit scorecard concepts and machine learning techniques for financial risk assessment.",
+    focusArea: "Credit Scorecard Analysis",
+    tools: ["Python", "Pandas", "Matplotlib"],
+    image: "assets/proyek/lending-club-analysis.webp",
+    imageWidth: 1189,
+    imageHeight: 590,
+    codeLink: "https://github.com/farhanhr/lending-club-risk-analyst",
   },
   {
     id: 6,
-    image: TBPImage,
-    name: "To Be Profesional Center",
-    description: "To Be Professional Center is a consulting, training, and professional development service for both individuals and organizations. This website was built to introduce, explain, and manage the training schedule",
-    tools: ["Laravel", "TailwinCSS", "MySQL", "AlpineJS"],
-    webLink: "",
-    codeLink: "https://github.com/farhanhr/tbp-center"
+    slug: "not-medyum-rest-api",
+    title: "Not Medyum Rest API",
+    category: "engineering",
+    categoryLabel: "Engineering",
+    summary:
+      "Content publishing REST API in Go built with Hexagonal Architecture, Fiber, Supabase, and ImageKit.",
+    description:
+      "A minimalist content publishing REST API built with Go and Fiber following Hexagonal Architecture, integrating Supabase for database persistence and ImageKit for media storage.",
+    focusArea: "Go Hexagonal REST API",
+    tools: ["Go", "Fiber", "Supabase", "ImageKit"],
+    image: "assets/proyek/not-medyum.webp",
+    imageWidth: 886,
+    imageHeight: 387,
+    codeLink: "https://github.com/farhanhr/go-api-hex-architecture",
   },
   {
     id: 7,
-    image: MedyumImage,
-    name: "Not Medyum Rest API",
-    description: "A minimalist content publishing rest API with Go. Built with Hexagonal Architecture and several services like supabase for database and imagekit for storage.",
-    tools: ["Go", "Fiber", "Supabase", "ImageKit"],
-    webLink: "",
-    codeLink: "https://github.com/farhanhr/go-api-hex-architecture"
+    slug: "to-be-profesional-center",
+    title: "To Be Profesional Center",
+    category: "engineering",
+    categoryLabel: "Engineering",
+    summary:
+      "Consulting and training platform built with Laravel, MySQL, and AlpineJS for schedule management.",
+    description:
+      "To Be Professional Center is a consulting, training, and professional development web platform built to present services and manage training schedules for individuals and organizations.",
+    focusArea: "Training Portal & Schedule",
+    tools: ["Laravel", "TailwindCSS", "MySQL", "AlpineJS"],
+    image: "assets/proyek/tbp-center.gif",
+    imageWidth: 391,
+    imageHeight: 217,
+    codeLink: "https://github.com/farhanhr/tbp-center",
   },
-];
+] as const;
+
+export const TOOL_GROUPS: readonly ToolGroupMeta[] = [
+  {
+    id: "ai-data",
+    label: "AI, ML & Data Science",
+    caption: "Modeling, geospatial early warning, and exploratory analytics",
+  },
+  {
+    id: "backend",
+    label: "Backend & Systems",
+    caption: "APIs, server runtimes, and strongly typed application code",
+  },
+  {
+    id: "frontend-workflow",
+    label: "Frontend & Workflow",
+    caption: "Interfaces, styling systems, and version control",
+  },
+] as const;
+
+export const TOOLS: readonly ToolItem[] = [
+  { id: 1, name: "Python", iconKey: "python", hoverColor: "#3776AB", group: "ai-data" },
+  { id: 2, name: "Pandas", iconKey: "pandas", hoverColor: "#150458", group: "ai-data" },
+  { id: 3, name: "Streamlit", iconKey: "streamlit", hoverColor: "#C82828", group: "ai-data" },
+  { id: 4, name: "XGBoost", iconKey: "xgboost", hoverColor: "#0F62FE", group: "ai-data" },
+  { id: 5, name: "Matplotlib", iconKey: "matplotlib", hoverColor: "#11557C", group: "ai-data" },
+  { id: 6, name: "SQL", iconKey: "sql", hoverColor: "#336791", group: "ai-data" },
+  { id: 7, name: "Excel", iconKey: "excel", hoverColor: "#217346", group: "ai-data" },
+  {
+    id: 8,
+    name: "Power BI",
+    iconKey: "powerbi",
+    hoverColor: "#F2C811",
+    invertWellOnHover: true,
+    group: "ai-data",
+  },
+  { id: 9, name: "Go", iconKey: "go", hoverColor: "#007D9C", group: "backend" },
+  { id: 10, name: "TypeScript", iconKey: "typescript", hoverColor: "#3178C6", group: "backend" },
+  {
+    id: 11,
+    name: "JavaScript",
+    iconKey: "javascript",
+    hoverColor: "#F7DF1E",
+    invertWellOnHover: true,
+    group: "backend",
+  },
+  { id: 12, name: "Node.js", iconKey: "nodejs", hoverColor: "#2D7D2D", group: "backend" },
+  { id: 13, name: "PHP", iconKey: "php", hoverColor: "#5B5F97", group: "backend" },
+  { id: 14, name: "Laravel", iconKey: "laravel", hoverColor: "#D92318", group: "backend" },
+  { id: 15, name: "React", iconKey: "react", hoverColor: "#087EA4", group: "frontend-workflow" },
+  {
+    id: 16,
+    name: "Tailwind CSS",
+    iconKey: "tailwindcss",
+    hoverColor: "#38BDF8",
+    invertWellOnHover: true,
+    group: "frontend-workflow",
+  },
+  { id: 17, name: "Git", iconKey: "git", hoverColor: "#D9381E", group: "frontend-workflow" },
+  { id: 18, name: "GitHub", iconKey: "github", hoverColor: "#181717", group: "frontend-workflow" },
+] as const;
