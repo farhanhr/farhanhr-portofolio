@@ -1,9 +1,15 @@
-import { TOOLS } from "../../data";
+import { CHAPTERS, PROJECTS, TOOLS } from "../../data";
 import { DiagonalSplitPanel } from "../manga/DiagonalSplitPanel";
 import { MangaPanel } from "../manga/MangaPanel";
 import { ToolIcon } from "./ToolIcon";
 
 export type OverviewChapterProps = Record<string, never>;
+
+const TWO_DIGITS = (value: number) => String(value).padStart(2, "0");
+
+const VOLUME_LINE = `VOL. 01 // ${TWO_DIGITS(CHAPTERS.length)} CHAPTERS · ${TWO_DIGITS(
+  PROJECTS.length,
+)} PROJECTS · ${TWO_DIGITS(TOOLS.length)} TOOLS`;
 
 const DATA_STACK_NAMES = ["Python", "SQL", "Pandas", "XGBoost", "Streamlit", "Power BI"] as const;
 
@@ -33,7 +39,7 @@ export function OverviewChapter() {
               scoring to product analytics and assessment tools.
             </p>
             <p className="font-mono-meta text-[10px] font-semibold tracking-wide text-[#4A4A52]">
-              VOL. 01 // 04 CHAPTERS · 07 PROJECTS · 18 TOOLS
+              {VOLUME_LINE}
             </p>
           </div>
         }

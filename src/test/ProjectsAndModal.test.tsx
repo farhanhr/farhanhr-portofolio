@@ -31,7 +31,7 @@ function ModalHarness({ initialProject = null }: { initialProject?: ProjectItem 
 }
 
 describe("ProjectsChapter komawari spread", () => {
-  it("renders all seven project plates at once without filters or pagination", () => {
+  it("renders a plate for every project at once without filters or pagination", () => {
     render(<ProjectsChapter onSelectProject={vi.fn()} />);
 
     expect(screen.getAllByRole("button", { name: /Open project details:/ })).toHaveLength(

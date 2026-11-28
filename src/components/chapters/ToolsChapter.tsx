@@ -1,4 +1,5 @@
 import { TOOLS } from "../../data";
+import { capitalizeFirst, countWord } from "../../lib/countWords";
 import { MangaPanel } from "../manga/MangaPanel";
 import { ToolIcon } from "./ToolIcon";
 
@@ -14,14 +15,16 @@ export function ToolsChapter() {
               TOOL INDEX // 道具
             </p>
             <h2 className="mt-1.5 max-w-[18ch] font-display text-xl font-bold leading-tight text-[#FFFFFF]">
-              Eighteen tools from the project stack.
+              {capitalizeFirst(countWord(TOOLS.length))} tools from the project stack.
             </h2>
             <p className="mt-2 max-w-[28ch] text-xs leading-[1.55] text-[#D4D4D8]">
-              The languages, libraries, and platforms used across the seven plates.
+              The languages, libraries, and platforms behind every plate.
             </p>
           </div>
           <div className="flex items-end justify-between gap-3">
-            <span className="font-display text-5xl font-bold leading-none text-[#FFFFFF]">18</span>
+            <span className="font-display text-5xl font-bold leading-none text-[#FFFFFF]">
+              {TOOLS.length}
+            </span>
             <span className="font-jp-marker text-2xl font-medium text-[#FFFFFF]">第03話</span>
           </div>
         </div>

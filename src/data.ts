@@ -22,6 +22,8 @@ export type ProjectItem = {
   focusArea: string;
   tools: string[];
   image: string;
+  imageWidth?: number;
+  imageHeight?: number;
   webLink?: string;
   codeLink?: string;
   featured?: boolean;
@@ -140,6 +142,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Geospatial Drought EWS",
     tools: ["Python", "Streamlit", "Pandas", "XGBoost"],
     image: "assets/proyek/terralitik.webp",
+    imageWidth: 1126,
+    imageHeight: 608,
     webLink: "https://terralitik-ews.streamlit.app/",
     codeLink: "https://github.com/farhanhr/terralitik",
     featured: true,
@@ -157,6 +161,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Credit Default Modeling",
     tools: ["Python", "Streamlit", "Pandas", "Matplotlib", "XGBoost"],
     image: "assets/proyek/behavioral-risk-analysis.webp",
+    imageWidth: 1849,
+    imageHeight: 943,
     webLink: "https://behavioral-risk-analysis-4yakxefcjbkgrwyqj2rzlq.streamlit.app/",
     codeLink: "https://github.com/farhanhr/behavioral-risk-analysis",
     featured: true,
@@ -174,6 +180,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Neural Mental-State App",
     tools: ["Android Studio", "Kotlin", "Firebase"],
     image: "assets/proyek/fixu.webp",
+    imageWidth: 1920,
+    imageHeight: 1080,
     webLink: "https://github.com/7innovations/fixu-mobile-development/releases/tag/v1.0.1",
     codeLink: "https://github.com/7innovations/fixu-mobile-development",
   },
@@ -190,6 +198,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Sales & Customer Analytics",
     tools: ["Python", "Streamlit", "Pandas", "Matplotlib"],
     image: "assets/proyek/analytics-dashboard.webp",
+    imageWidth: 1538,
+    imageHeight: 933,
     webLink: "https://e-commerce-dashboard-kstx6nvwsgenzs29m2kkme.streamlit.app/",
   },
   {
@@ -205,6 +215,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Credit Scorecard Analysis",
     tools: ["Python", "Pandas", "Matplotlib"],
     image: "assets/proyek/lending-club-analysis.webp",
+    imageWidth: 1189,
+    imageHeight: 590,
     codeLink: "https://github.com/farhanhr/lending-club-risk-analyst",
   },
   {
@@ -220,6 +232,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Go Hexagonal REST API",
     tools: ["Go", "Fiber", "Supabase", "ImageKit"],
     image: "assets/proyek/not-medyum.webp",
+    imageWidth: 886,
+    imageHeight: 387,
     codeLink: "https://github.com/farhanhr/go-api-hex-architecture",
   },
   {
@@ -235,6 +249,8 @@ export const PROJECTS: readonly ProjectItem[] = [
     focusArea: "Training Portal & Schedule",
     tools: ["Laravel", "TailwindCSS", "MySQL", "AlpineJS"],
     image: "assets/proyek/tbp-center.gif",
+    imageWidth: 391,
+    imageHeight: 217,
     codeLink: "https://github.com/farhanhr/tbp-center",
   },
 ] as const;

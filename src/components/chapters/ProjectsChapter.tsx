@@ -2,19 +2,12 @@ import { PROJECTS, type ProjectItem } from "../../data";
 import { useActionVfx } from "../../hooks/useActionVfx";
 import { resolvePublicAsset } from "../../lib/asset";
 import { cn } from "../../lib/cn";
+import { countWord, kanjiCount } from "../../lib/countWords";
+import { projectImageSize } from "../../lib/projectImage";
+import { planProjectRows } from "../../lib/projectLayout";
 
 export type ProjectsChapterProps = {
   onSelectProject: (project: ProjectItem) => void;
-};
-
-const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
-  "terralitik-java-drought-ews": { width: 1126, height: 608 },
-  "behavioral-risk-analysis": { width: 1849, height: 943 },
-  "fixu-depression-detection": { width: 1920, height: 1080 },
-  "ecommerce-analytics-dashboard": { width: 1538, height: 933 },
-  "lending-club-risk-analyst": { width: 1189, height: 590 },
-  "not-medyum-rest-api": { width: 886, height: 387 },
-  "to-be-profesional-center": { width: 391, height: 217 },
 };
 
 function padIndex(value: number) {
@@ -43,7 +36,7 @@ function ProjectPanel({
   imageAspectClass = "aspect-[16/9]",
   className,
 }: ProjectPanelProps) {
-  const imageSize = IMAGE_SIZES[project.slug] ?? { width: 1600, height: 900 };
+  const imageSize = projectImageSize(project);
   const isLead = size === "lead";
   const isCompact = size === "compact";
   const isHorizontal = layout === "horizontal";
@@ -140,68 +133,35 @@ export function ProjectsChapter({ onSelectProject }: ProjectsChapterProps) {
     onSelectProject(project);
   };
 
+  const rows = planProjectRows(PROJECTS);
+
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div className="flex min-w-0 flex-col gap-1 border-b-[1.5px] border-[#141417] pb-2.5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono-meta text-[10px] font-semibold tracking-wide text-[#BE123C]">
-            SEVEN PLATES // 七作
+            {countWord(PROJECTS.length).toUpperCase()} PLATES // {kanjiCount(PROJECTS.length)}作
           </p>
           <h2 className="mt-0.5 font-display text-base font-bold text-[#111113]">Selected works</h2>
         </div>
         <p className="font-jp-marker text-[11px] font-medium text-[#4A4A52]">制作実績</p>
       </div>
 
-      <div className="relative grid min-w-0 gap-px border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-2 md:gap-0">
-        <ProjectPanel
-          project={PROJECTS[0]}
-          onSelect={handleSelect}
-          size="lead"
-          className="komawari-cut-right-forward"
-        />
-        <ProjectPanel
-          project={PROJECTS[1]}
-          onSelect={handleSelect}
-          size="lead"
-          className="komawari-cut-left-forward"
-        />
-      </div>
-
-      <div className="relative grid min-w-0 gap-[1.5px] border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-12">
-        <ProjectPanel
-          project={PROJECTS[2]}
-          onSelect={handleSelect}
-          imageAspectClass="md:aspect-[16/10]"
-          className="komawari-cut-right-forward md:col-span-5 md:row-span-2"
-        />
-        <ProjectPanel
-          project={PROJECTS[3]}
-          onSelect={handleSelect}
-          size="compact"
-          layout="horizontal"
-          className="md:col-span-7"
-        />
-        <ProjectPanel
-          project={PROJECTS[4]}
-          onSelect={handleSelect}
-          size="compact"
-          layout="horizontal"
-          className="md:col-span-7"
-        />
-      </div>
-
-      <div className="relative grid min-w-0 gap-px border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-2 md:gap-0">
-        <ProjectPanel
-          project={PROJECTS[5]}
-          onSelect={handleSelect}
-          className="komawari-cut-right-reverse"
-        />
-        <ProjectPanel
-          project={PROJECTS[6]}
-          onSelect={handleSelect}
-          className="komawari-cut-left-reverse"
-        />
-      </div>
+      {rows.map((row) => (
+        <div key={row.id} className={row.gridClassName}>
+          {row.plates.map((plate) => (
+            <ProjectPanel
+              key={plate.project.slug}
+              project={plate.project}
+              onSelect={handleSelect}
+              size={plate.size}
+              layout={plate.layout}
+              imageAspectClass={plate.imageAspectClass}
+              className={plate.className}
+            />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

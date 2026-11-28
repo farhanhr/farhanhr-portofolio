@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { MotionConfig, motion } from "motion/react";
 import type { ProjectItem } from "../../data";
 import { resolvePublicAsset } from "../../lib/asset";
+import { projectImageSize } from "../../lib/projectImage";
 import { SakugaButton } from "../manga/SakugaButton";
 
 export type ProjectModalProps = {
@@ -11,21 +12,9 @@ export type ProjectModalProps = {
   onStepProject?: (direction: 1 | -1) => void;
 };
 
-const IMAGE_SIZES: Record<string, { width: number; height: number }> = {
-  "terralitik-java-drought-ews": { width: 1126, height: 608 },
-  "behavioral-risk-analysis": { width: 1849, height: 943 },
-  "fixu-depression-detection": { width: 1920, height: 1080 },
-  "ecommerce-analytics-dashboard": { width: 1538, height: 933 },
-  "lending-club-risk-analyst": { width: 1189, height: 590 },
-  "not-medyum-rest-api": { width: 886, height: 387 },
-  "to-be-profesional-center": { width: 391, height: 217 },
-};
-
 export function ProjectModal({ project, onClose, onStepProject }: ProjectModalProps) {
   const triggerRef = useRef<HTMLElement | null>(null);
-  const size = project
-    ? (IMAGE_SIZES[project.slug] ?? { width: 1600, height: 900 })
-    : { width: 1600, height: 900 };
+  const size = project ? projectImageSize(project) : { width: 1600, height: 900 };
   const hasWebLink = Boolean(project?.webLink?.trim());
   const hasCodeLink = Boolean(project?.codeLink?.trim());
 
