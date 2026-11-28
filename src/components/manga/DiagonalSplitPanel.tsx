@@ -53,19 +53,19 @@ export function DiagonalSplitPanel({
     <div
       data-slant={slant}
       className={cn(
-        "relative grid grid-cols-1 gap-2.5 md:gap-0",
+        "relative grid min-w-0 max-w-full grid-cols-1 gap-2.5 md:gap-0",
         minHeightClass,
         className,
       )}
     >
       <div
         className={cn(
-          "relative md:col-start-1 md:row-start-1 w-full h-full border-[1.5px] border-[#141417] md:border-0 rounded-[2px] md:rounded-none",
+          "relative min-w-0 md:col-start-1 md:row-start-1 w-full h-full border-[1.5px] border-[#141417] md:border-0 rounded-[2px] md:rounded-none",
           LEFT_TONE_CLASSES[leftTone],
           isForward ? "manga-clip-forward-left" : "manga-clip-reverse-left",
         )}
       >
-        <div className="p-4 sm:p-5 md:pr-[58%] h-full flex flex-col justify-between">
+        <div className="min-w-0 p-4 sm:p-5 md:pr-[58%] h-full flex flex-col justify-between">
           {leftContent}
         </div>
       </div>
@@ -73,12 +73,12 @@ export function DiagonalSplitPanel({
       <div
         data-surface={rightSurface}
         className={cn(
-          "relative md:col-start-1 md:row-start-1 w-full h-full border-[1.5px] border-[#141417] md:border-0 rounded-[2px] md:rounded-none",
+          "relative min-w-0 md:col-start-1 md:row-start-1 w-full h-full border-[1.5px] border-[#141417] md:border-0 rounded-[2px] md:rounded-none",
           RIGHT_TONE_CLASSES[rightTone],
           isForward ? "manga-clip-forward-right" : "manga-clip-reverse-right",
         )}
       >
-        <div className="p-4 sm:p-5 md:pl-[58%] h-full flex flex-col justify-between">
+        <div className="min-w-0 p-4 sm:p-5 md:pl-[58%] h-full flex flex-col justify-between">
           {rightContent}
         </div>
       </div>

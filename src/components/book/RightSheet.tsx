@@ -81,7 +81,7 @@ export function RightSheet({
       id="chapter-panel"
       tabIndex={-1}
       aria-labelledby="active-chapter-heading"
-      className="relative flex min-w-0 flex-col bg-[#FAF9F6] p-4 sm:p-5 lg:h-full lg:min-h-0 lg:overflow-hidden lg:p-6"
+      className="relative flex min-w-0 max-w-full flex-col bg-[#FAF9F6] p-4 sm:p-5 lg:h-full lg:min-h-0 lg:overflow-hidden lg:p-6"
     >
       <ActionVfxOverlay />
       <MangaBackdropVectors variant="right" />
@@ -147,13 +147,13 @@ export function RightSheet({
 
       <div
         data-testid="page-turn-stage"
-        className="page-turn-stage relative z-10 min-h-0 flex-1"
+        className="page-turn-stage relative z-10 min-h-0 min-w-0 flex-1"
         style={{ perspective: "1800px" }}
       >
         <div
           ref={scrollContainerRef}
           data-testid="right-sheet-scroll"
-          className="relative h-full overflow-x-clip lg:overflow-y-auto lg:pr-1"
+          className="relative h-full min-w-0 max-w-full overflow-x-clip lg:overflow-y-auto lg:pr-1"
         >
           <AnimatePresence mode="popLayout" initial={false} custom={direction}>
             <motion.div
@@ -172,7 +172,7 @@ export function RightSheet({
                 transformStyle: "preserve-3d",
                 backfaceVisibility: "hidden",
               }}
-              className="page-turn-leaf relative w-full"
+              className="page-turn-leaf relative min-w-0 w-full max-w-full overflow-x-clip"
             >
               <motion.div
                 aria-hidden="true"

@@ -33,7 +33,7 @@ export function BookSpread({
   return (
     <MotionConfig reducedMotion="user">
       <ActionVfxProvider>
-        <div className="min-h-dvh w-full bg-[#FAF9F6] lg:h-dvh lg:min-h-[620px] lg:overflow-hidden flex flex-col">
+        <div className="min-h-dvh w-full max-w-full bg-[#FAF9F6] lg:h-dvh lg:min-h-[620px] lg:overflow-hidden flex flex-col">
           <a
             href="#chapter-panel"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#141417] focus:text-[#FFFFFF] focus:px-4 focus:py-2 focus:border focus:border-[#FFFFFF] focus:rounded-[2px]"
@@ -41,7 +41,7 @@ export function BookSpread({
             Skip to chapter content
           </a>
 
-          <div className="w-full flex-1 min-h-0 bg-[#FAF9F6] lg:grid lg:grid-cols-[minmax(320px,36%)_1px_minmax(0,1fr)] lg:items-stretch">
+          <div className="w-full max-w-full min-w-0 flex-1 min-h-0 bg-[#FAF9F6] lg:grid lg:grid-cols-[minmax(320px,36%)_1px_minmax(0,1fr)] lg:items-stretch">
             <MobileBookBar
               profile={PROFILE}
               activeChapter={activeChapter}

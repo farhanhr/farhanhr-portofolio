@@ -33,7 +33,7 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-3">
       <DiagonalSplitPanel
         slant="reverse"
         leftTone="paper"
@@ -121,7 +121,7 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
         </a>
       </div>
 
-      {email ? (
+      {email && (
         <MangaPanel as="section" aria-label="Direct email" className="p-4">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0">
@@ -151,11 +151,6 @@ export function ContactChapter({ profile, onNavigateChapter }: ContactChapterPro
                 : ""}
           </p>
         </MangaPanel>
-      ) : (
-        <NarrativeCaption tag="CONTACT NOTE" accentRule>
-          No email address is published in this volume. LinkedIn and GitHub are the verified
-          channels.
-        </NarrativeCaption>
       )}
 
       <div className="flex flex-col gap-2.5 border-t-[1.5px] border-[#141417] pt-3 sm:flex-row sm:items-center sm:justify-between">

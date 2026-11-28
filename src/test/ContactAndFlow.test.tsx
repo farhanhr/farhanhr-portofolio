@@ -47,9 +47,7 @@ describe("ContactChapter verified channels", () => {
 
     expect(document.querySelector('a[href^="mailto:"]')).toBeNull();
     expect(screen.queryByRole("button", { name: /Copy email/i })).not.toBeInTheDocument();
-    expect(
-      screen.getByText(/No email address is published in this volume/i),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/contact note/i)).not.toBeInTheDocument();
   });
 
   it("renders the conditional email slot and copies the configured address with feedback", async () => {

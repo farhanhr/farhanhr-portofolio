@@ -54,7 +54,7 @@ function ProjectPanel({
       onClick={() => onSelect(project)}
       aria-label={`Open project details: ${project.title}`}
       className={cn(
-        "group flex min-h-[44px] w-full bg-[#FFFFFF] text-left transition-colors hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#BE123C]",
+        "group flex min-h-[44px] min-w-0 w-full bg-[#FFFFFF] text-left transition-colors hover:bg-[#FAF9F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#BE123C]",
         isHorizontal ? "flex-row items-stretch" : "flex-col",
         className,
       )}
@@ -72,7 +72,8 @@ function ProjectPanel({
           alt={`${project.title} project preview`}
           width={imageSize.width}
           height={imageSize.height}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           className={cn(
             "block w-full object-cover grayscale-[85%] contrast-[1.04] transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0",
             isHorizontal ? "absolute inset-0 h-full" : imageAspectClass,
@@ -140,8 +141,8 @@ export function ProjectsChapter({ onSelectProject }: ProjectsChapterProps) {
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1 border-b-[1.5px] border-[#141417] pb-2.5 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-1 border-b-[1.5px] border-[#141417] pb-2.5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono-meta text-[10px] font-semibold tracking-wide text-[#BE123C]">
             SEVEN PLATES // 七作
@@ -151,7 +152,7 @@ export function ProjectsChapter({ onSelectProject }: ProjectsChapterProps) {
         <p className="font-jp-marker text-[11px] font-medium text-[#4A4A52]">制作実績</p>
       </div>
 
-      <div className="relative grid gap-px border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-2 md:gap-0">
+      <div className="relative grid min-w-0 gap-px border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-2 md:gap-0">
         <ProjectPanel
           project={PROJECTS[0]}
           onSelect={handleSelect}
@@ -166,7 +167,7 @@ export function ProjectsChapter({ onSelectProject }: ProjectsChapterProps) {
         />
       </div>
 
-      <div className="relative grid gap-[1.5px] border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-12">
+      <div className="relative grid min-w-0 gap-[1.5px] border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-12">
         <ProjectPanel
           project={PROJECTS[2]}
           onSelect={handleSelect}
@@ -189,7 +190,7 @@ export function ProjectsChapter({ onSelectProject }: ProjectsChapterProps) {
         />
       </div>
 
-      <div className="relative grid gap-px border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-2 md:gap-0">
+      <div className="relative grid min-w-0 gap-px border-[1.5px] border-[#141417] bg-[#141417] md:grid-cols-2 md:gap-0">
         <ProjectPanel
           project={PROJECTS[5]}
           onSelect={handleSelect}

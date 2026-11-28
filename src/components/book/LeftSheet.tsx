@@ -13,7 +13,7 @@ export function LeftSheet({ profile, activeChapter, onSelectChapter }: LeftSheet
   return (
     <aside
       aria-label="Author profile and chapter index"
-      className="relative hidden lg:flex lg:flex-col lg:justify-between lg:h-full lg:overflow-hidden bg-[#FAF9F6] p-5 xl:p-6"
+      className="relative hidden min-w-0 lg:flex lg:flex-col lg:justify-between lg:h-full lg:overflow-hidden bg-[#FAF9F6] p-5 xl:p-6"
     >
       {/* Paper crease depth next to center binding */}
       <div

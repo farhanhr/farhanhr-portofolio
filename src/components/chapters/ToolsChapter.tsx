@@ -6,7 +6,7 @@ export type ToolsChapterProps = Record<string, never>;
 
 export function ToolsChapter() {
   return (
-    <MangaPanel as="section" aria-label="Tool stack" stroke="focus" className="overflow-hidden">
+    <MangaPanel as="section" aria-label="Tool stack" stroke="focus" className="min-w-0 overflow-hidden">
       <div className="grid gap-px bg-[#141417] lg:grid-cols-[3fr_9fr]">
         <div className="flex flex-col justify-between gap-5 bg-[#141417] p-4 text-[#FFFFFF] sm:p-5">
           <div>
